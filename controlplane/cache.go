@@ -15,25 +15,25 @@ const (
 	AgentListCacheKey = "agents/list"
 )
 
-// Cach key for storing all the versions recieved from an agent in format:
+// Cache key for storing all the versions received from an agent in format:
 // agents/:agentID
 func AgentCacheKey(agentID string) string {
 	return fmt.Sprintf("agents/%s", agentID)
 }
 
-// Cach key for each SubjectVersion recieved from an agent in format:
+// Cache key for each SubjectVersion received from an agent in format:
 // :agentID/:versionID
 func SubjectVersionCacheKey(agentID, versionID string) string {
 	return fmt.Sprintf("%s/%s", agentID, versionID)
 }
 
-// Cach key for versions information of a SubjectVersion after getting the remote versions
+// Cache key for versions information of a SubjectVersion after getting the remote versions
 // :agentID/:versionID/versions
 func SubjectVersionInfoCacheKey(agentID, versionID string) string {
 	return fmt.Sprintf("%s/%s/versions", agentID, versionID)
 }
 
-// Cach key that holds list IDs of all the subjects that an agent has sent to the control plane
+// Cache key that holds the list of IDs of all the subjects that an agent has sent to the control plane
 // :agentID/list
 func AgentSubjectVersionListCacheKey(agentID string) string {
 	return fmt.Sprintf("%s/versions/list", agentID)
@@ -54,7 +54,7 @@ func (cp *ControlPlane) GetAgentCache(agentID string) (api.SubjectVersions, bool
 	return subjectVersions.(api.SubjectVersions), true
 }
 
-// SetAgentCache sets the version in the agent payload in the cache
+// SetSubjectVersionCache sets the version in the agent payload in the cache
 func (cp *ControlPlane) SetSubjectVersionCache(agentID, versionID string, subjectVersion api.SubjectVersion) {
 	cp.cache.Set(SubjectVersionCacheKey(agentID, versionID), subjectVersion, cache.DefaultExpiration)
 }

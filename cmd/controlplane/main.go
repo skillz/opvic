@@ -42,7 +42,7 @@ var (
 	controlPlaneAuthToken        = kingpin.Flag("controlplane.auth-token", "Control Plane Shared Auth Token").Envar("CONTROLPLANE_AUTH_TOKEN").Required().String()
 	providerGithubToken          = kingpin.Flag("provider.github.token", "Github PAT for the github provider").Envar("PROVIDER_GITHUB_TOKEN").String()
 	providerGithubAppID          = kingpin.Flag("provider.github.app-id", "Github App ID for the github provider").Envar("PROVIDER_GITHUB_APP_ID").Int64()
-	providerGithubInstallationID = kingpin.Flag("provider.github.app-installation-id", "Github App ID for the github provider").Envar("PROVIDER_GITHUB_APP_INSTALLATION_ID").Int64()
+	providerGithubInstallationID = kingpin.Flag("provider.github.app-installation-id", "Github App installation ID for the github provider").Envar("PROVIDER_GITHUB_APP_INSTALLATION_ID").Int64()
 	providerGithubAppPrivateKey  = kingpin.Flag("provider.github.app-private-key", "Github APP Private Key for github provider").Envar("PROVIDER_GITHUB_APP_PRIVATE_KEY").Default("").String()
 	cacheExpiration              = kingpin.Flag("cache.expiration", "Cache expiration duration").Envar("CACHE_EXPIRATION").Default("1h").Duration()
 	cacheReconcilerInterval      = kingpin.Flag("cache.reconciler-interval", "Cache reconciler interval").Envar("CACHE_RECONCILER_INTERVAL").Default("30s").Duration()
