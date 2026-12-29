@@ -90,19 +90,19 @@ type Version struct {
 	RunningVersion string `json:"runningVersion"`
 	// Number of resources running with the version
 	ResourceCount int `json:"resourceCount"`
-	// Resource Kind (e.g. "Nodes, "Pods", "Deployments")
+	// Resource Kind (e.g. "Nodes", "Pods", "Deployments")
 	ResourceKind string `json:"resourceKind"`
 	// Field value that version is extracted from
 	ExtractedFrom string `json:"extractedFrom"`
 }
 
-// VersionInfo contains information the running and remote versions of a subject
+// VersionInfo contains information about the running and remote versions of a subject
 type VersionInfo struct {
 	// Running version of the subject that was reported
 	RunningVersion string `json:"currentVersion"`
 	// Number of resources running with the version
 	ResourceCount int `json:"resourceCount"`
-	// Resource Kind (e.g. "Nodes, "Pods", "Deployments")
+	// Resource Kind (e.g. "Nodes", "Pods", "Deployments")
 	ResourceKind string `json:"resourceKind"`
 	// Field value that the version is extracted from
 	ExtractedFrom string `json:"extractedFrom"`
@@ -138,7 +138,7 @@ type VersionInfos struct {
 	LatestVersion string `json:"latestVersion"`
 	// Remote provider for extracting remote versions
 	RemoteProvider string `json:"remoteProvider"`
-	// Remote repository or extracting remote versions
+	// Remote repository for extracting remote versions
 	RemoteRepo string `json:"remoteRepo"`
 	// List of all VersionInfos collected for the subject
 	Versions []VersionInfo `json:"versions"`
@@ -155,5 +155,5 @@ func (a *AgentVersionInfos) VersionIDList() []string {
 	return versionIDs
 }
 
-// OverallVersionInfos has unique version information from all agentss
+// OverallVersionInfos has unique version information from all agents
 type OverallVersionInfos map[string][]VersionInfos

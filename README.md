@@ -25,7 +25,7 @@ A tool to track and compare the versions of resources running in Kubernetes clus
 
 ## Motivation
 
-Kubernetes is complicated. It becomes more so when there are hundreds, if not thousands, of addons and applications deployed on it. The problem is, how can we stay on top of new releases for all the addons that are deployed on Kubernetes? It’s not an out-of-box feature and we didn’t find any existing solutions for this purpose. GitHub lets us subscribe to repositories, thenemails us when there are new releases. But there are some flaws with this strategy:
+Kubernetes is complicated. It becomes more so when there are hundreds, if not thousands, of addons and applications deployed on it. The problem is, how can we stay on top of new releases for all the addons that are deployed on Kubernetes? It’s not an out-of-box feature and we didn’t find any existing solutions for this purpose. GitHub lets us subscribe to repositories, then emails us when there are new releases. But there are some flaws with this strategy:
 - Not all projects are using Github Release and not all projects are on Github
 - The first question we often ask is: great there’s now a new version, but which version are we currently running and what’s the difference between them?
 - Email notifications can quickly go out of control if there are many addons watched
@@ -43,7 +43,7 @@ Opvic project started with scalability in mind and that’s why we chose to deco
 
 Agents are installed on all clusters and send the collected information to the centralized control plane
 
-- Agents interact with K8s API to retrieve figure out the running version of each component
+- Agents interact with K8s API to figure out the running version of each component
 - App discovery and configuration can be managed by custom resources (CRD)
 - Each agent has a unique identifier (normally your cluster identifier)
 
@@ -58,7 +58,7 @@ For the initial implementation the control plane will receive information from a
 - Exposes an API endpoint for agents to send the collected information.
 - Store the information in memory cache with a configurable expiration duration
 - Interact with external systems such as Github, Helm registries, etc. to retrieve the versions between the running version and latest.
-- Exposes Prometheus format metrics to show running versions across all clusters as well as available major, minor and patches versions to upgrade
+- Exposes Prometheus format metrics to show running versions across all clusters as well as available major, minor and patch versions to upgrade
 - The API also exposes endpoints to query detailed information about each component
 
 
@@ -79,7 +79,7 @@ helm upgrade --install --namespace opvic --create-namespace opvic opvic/opvic \
 --set sharedAuthentication.token=test
 ```
 
-Ensure that pods are running and that you connect to the control plane:
+Ensure that pods are running and that you can connect to the control plane:
 
 ```
 kubectl get pods -n opvic
@@ -321,7 +321,7 @@ spec:
       - key: kubernetes.io/hostname
         operator: Exists
   localVersion:
-    strategy: FieldSelector
+    strategy: FieldSelection
     fieldSelector: '.status.nodeInfo.kubeletVersion'
     extraction:
       regex:
@@ -337,7 +337,7 @@ spec:
         result: $1
 ```
 
-In this example we use **FieldSelector** strategy in the **localVersion** configuration and set the JsonPath to `.status.nodeInfo.kubeletVersion` to extract the Kubelet version from the node status. We also use **tags** strategy in the **remoteVersion** configuration to get the latest version from the remote repository.
+In this example we use **FieldSelection** strategy in the **localVersion** configuration and set the JsonPath to `.status.nodeInfo.kubeletVersion` to extract the Kubelet version from the node status. We also use **tags** strategy in the **remoteVersion** configuration to get the latest version from the remote repository.
 
 ### Example 3: Use appVersion of a Helm Repository
 
@@ -383,7 +383,7 @@ spec:
       matchLabels:
         component: artifactory
   localVersion:
-    strategy: FieldSelector
+    strategy: FieldSelection
     fieldSelector: '.metadata.labels.chart'
     extraction:
       regex:

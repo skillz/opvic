@@ -21,7 +21,7 @@ type SubjectVersion struct {
 	RemoteVersion      v1alpha1.RemoteVersion
 }
 
-// ExtractSubjectVersion looks at the feild of each individuel resource and extracts the version
+// ExtractSubjectVersion looks at the field of each individual resource and extracts the version
 // based on the extraction configuration in the VersionTracker
 func (r *VersionTrackerReconciler) ExtractSubjectVersion(v v1alpha1.VersionTracker, items []interface{}) SubjectVersion {
 	log := r.Log.WithName("extractor").WithValues("VersionTracker", fmt.Sprintf("%s/%s", v.ObjectMeta.Namespace, v.ObjectMeta.Name))

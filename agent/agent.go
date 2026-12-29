@@ -65,7 +65,7 @@ func (r *VersionTrackerReconciler) Reconcile(ctx context.Context, req ctrl.Reque
 		return ctrl.Result{}, err
 	}
 
-	// Prepare options fro getting resources defined in the VersionTracker
+	// Prepare options for getting resources defined in the VersionTracker
 	var opts []client.ListOption
 	if len(v.Spec.Resources.Namespaces) > 0 {
 		for _, ns := range v.Spec.Resources.Namespaces {

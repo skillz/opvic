@@ -14,7 +14,7 @@ sharedAuthentication:
 
 controlplane:
   enabled: false
-  # keep this values as 1 since the controlplane only supports in memory cache for now
+  # keep this value as 1 since the controlplane only supports in memory cache for now
   replicaCount: 1
   image:
     repository: "ghcr.io/skillz/opvic"
@@ -138,11 +138,11 @@ agent:
   # Agent unique id across all clusters
   identifier: ""
 
-  # How often check the VersionTracker resources and ship the information to the Control plane
+  # How often to check the VersionTracker resources and ship the information to the Control plane
   reconcilerInterval: "1m"
 
-  # URL to the the collected information.
-  # if not set and control plane is enabled it defaults to http://<controlplane-sevice>.svc
+  # URL to send the collected information to.
+  # if not set and control plane is enabled it defaults to http://<controlplane-service>.svc
   controlPlaneURL: ""
 
   # tags to add to the agent payload

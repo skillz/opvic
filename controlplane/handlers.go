@@ -60,7 +60,7 @@ func (cp *ControlPlane) AgentGet() gin.HandlerFunc {
 	}
 }
 
-// AgentsSubjectVersionGet handles GET requests to /agents/:id/versionId:
+// AgentsSubjectVersionGet handles GET requests to /agents/:id/:versionId
 func (cp *ControlPlane) AgentsSubjectVersionGet() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		agentID := c.Param("id")
@@ -73,7 +73,7 @@ func (cp *ControlPlane) AgentsSubjectVersionGet() gin.HandlerFunc {
 	}
 }
 
-// AgentsSubjectVersionGet handles GET requests to /agents/:id/versionId:/versions
+// AgentsSubjectVersionsInfoGet handles GET requests to /agents/:id/:versionId/versions
 func (cp *ControlPlane) AgentsSubjectVersionsInfoGet() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		agentID := c.Param("id")
